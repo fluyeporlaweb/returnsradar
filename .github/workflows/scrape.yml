@@ -1,0 +1,26 @@
+name: scrape
+
+on:
+  schedule:
+    - cron: "0 6,18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jobalots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scrape Jobalots (all categories)
+        run: python3 scrapers/jobalots.py --categories all --sleep 1.0 --out data/lots.json
+      - name: Upload snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: lots-snapshot
+          path: data/lots.json
+          retention-days: 30

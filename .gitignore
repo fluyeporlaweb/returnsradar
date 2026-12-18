@@ -1,0 +1,6 @@
+data/lots.json
+data/pallets.json
+data/*.log
+node_modules/
+dist/
+.astro/
